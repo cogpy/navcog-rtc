@@ -1,0 +1,113 @@
+{
+  "name": "@navcog/role-tailored-client",
+  "version": "1.0.0",
+  "description": "NAVCog RoleTailoredClient - A fully customizable standalone build target for cognitive AI agents",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./core": {
+      "import": "./dist/core/index.mjs",
+      "require": "./dist/core/index.js",
+      "types": "./dist/core/index.d.ts"
+    },
+    "./plugins": {
+      "import": "./dist/plugins/index.mjs",
+      "require": "./dist/plugins/index.js",
+      "types": "./dist/plugins/index.d.ts"
+    },
+    "./platform": {
+      "import": "./dist/platform/index.mjs",
+      "require": "./dist/platform/index.js",
+      "types": "./dist/platform/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "build:desktop": "navcog-cli build --target desktop",
+    "build:web": "navcog-cli build --target web",
+    "build:mobile": "navcog-cli build --target mobile",
+    "build:server": "navcog-cli build --target server",
+    "build:edge": "navcog-cli build --target edge",
+    "build:wasm": "navcog-cli build --target wasm",
+    "dev": "tsup --watch",
+    "test": "vitest",
+    "lint": "eslint src",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "bin": {
+    "navcog-cli": "./bin/navcog-cli.js"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "templates"
+  ],
+  "keywords": [
+    "navcog",
+    "cognitive-agent",
+    "ai",
+    "prolog",
+    "atomspace",
+    "pln",
+    "electron-alternative",
+    "tauri-alternative",
+    "standalone-build"
+  ],
+  "author": "Manus AI",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cogpy/navcog-role-tailored-client.git"
+  },
+  "homepage": "https://github.com/cogpy/navcog-role-tailored-client#readme",
+  "bugs": {
+    "url": "https://github.com/cogpy/navcog-role-tailored-client/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.20.0",
+    "commander": "^12.0.0",
+    "esbuild": "^0.20.0",
+    "glob": "^10.3.0",
+    "inquirer": "^9.2.0",
+    "ora": "^8.0.0",
+    "picocolors": "^1.0.0",
+    "semver": "^7.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "eslint": "^8.57.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.4.0"
+  },
+  "peerDependencies": {
+    "@electron/rebuild": "^3.6.0",
+    "@tauri-apps/cli": "^1.5.0",
+    "electron": "^29.0.0",
+    "electron-builder": "^24.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@electron/rebuild": {
+      "optional": true
+    },
+    "@tauri-apps/cli": {
+      "optional": true
+    },
+    "electron": {
+      "optional": true
+    },
+    "electron-builder": {
+      "optional": true
+    }
+  }
+}
